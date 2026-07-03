@@ -1,0 +1,165 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&display=swap');
+
+:root {
+  --bg-dark: #000000;
+  --bg-card: #141414;
+  --accent-orange: #FF6600;
+  --accent-hover: #CC5200;
+  --text-main: #FFFFFF;
+  --text-muted: #A0A0A0;
+  --transition: all 0.3s ease;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: 'Oswald', sans-serif;
+  line-height: 1.6;
+}
+body, html {
+    width: 100%;
+    overflow-x: hidden; /* Этот трюк намертво запретит сайту качаться влево-вправо на телефонах */
+}
+/* Header */
+header {
+  padding: 20px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0,0,0,0.9);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-main);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+
+.nav-links a {
+  color: var(--text-main);
+  text-decoration: none;
+  text-transform: uppercase;
+  font-size: 18px;
+  transition: var(--transition);
+}
+
+.nav-links a:hover {
+  color: var(--accent-orange);
+}
+
+
+/* Основной контент */
+.section-onas {
+    position: relative;
+    min-height: calc(100vh - 100px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+}
+
+/* Твой эффект с размытым фоном */
+.section-onas::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: url("perfectgym2.png");
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.3) blur(2px);
+    z-index: -1;
+}
+
+.content-wrapper {
+    max-width: 900px;
+    background: rgba(20, 20, 20, 0.8);
+    padding: 60px;
+    border-left: 5px solid var(--accent-orange);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+.main-title {
+    font-size: 42px;
+    margin-bottom: 25px;
+}
+
+.main-title span {
+    color: var(--accent-orange);
+}
+
+.description {
+    font-size: 20px;
+    line-height: 1.6;
+    color: var(--text-main);
+    margin-bottom: 40px;
+}
+
+/* Фишки зала */
+.features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.feature-item h3 {
+    color: var(--accent-orange);
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.feature-item p {
+    color: var(--text-muted);
+    font-size: 16px;
+}
+
+.stats {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #333;
+    padding-top: 30px;
+}
+
+.stat-card {
+    text-align: center;
+}
+
+.stat-card .num {
+    display: block;
+    font-size: 32px;
+    font-weight: bold;
+    color: var(--accent-orange);
+}
+
+.stat-card .label {
+    font-size: 14px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+.instagram-link {
+    color: var(--accent-orange);
+    text-decoration: none;
+    font-weight: bold;
+}
+/* Адаптивность для мобильных */
+@media (max-width: 768px) {
+    .content-wrapper { padding: 30px; }
+    .features { grid-template-columns: 1fr; }
+    .stats { flex-direction: column; gap: 20px; }
+}
